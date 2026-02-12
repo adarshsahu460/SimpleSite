@@ -13,7 +13,7 @@ const TEMPLATES = [
     description: 'Conversion-focused landing page with animated pricing tiers and feature comparisons.',
     image: 'https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=600&h=400&fit=crop&q=80',
     rating: 4.9,
-    url: 'https://stripe.com'
+    url: 'https://html5up.net/hyperspace/live-demo'
   },
   {
     name: 'Folio X',
@@ -21,7 +21,7 @@ const TEMPLATES = [
     description: 'Minimal portfolio with full-screen project showcases and smooth page transitions.',
     image: 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=600&h=400&fit=crop&q=80',
     rating: 4.8,
-    url: 'https://brittanychiang.com'
+    url: 'https://html5up.net/strata/live-demo'
   },
   {
     name: 'Meridian',
@@ -29,7 +29,7 @@ const TEMPLATES = [
     description: 'Bold creative agency template with parallax scrolling and team grid layout.',
     image: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=600&h=400&fit=crop&q=80',
     rating: 4.7,
-    url: 'https://www.awwwards.com'
+    url: 'https://html5up.net/forty/live-demo'
   },
   {
     name: 'Storefront Pro',
@@ -37,7 +37,7 @@ const TEMPLATES = [
     description: 'High-performance shop template with quick-view modals and dynamic filtering.',
     image: 'https://images.unsplash.com/photo-1557683316-973673baf926?w=600&h=400&fit=crop&q=80',
     rating: 4.9,
-    url: 'https://www.apple.com/shop'
+    url: 'https://html5up.net/phantom/live-demo'
   },
   {
     name: 'Chronicle',
@@ -45,7 +45,7 @@ const TEMPLATES = [
     description: 'Editorial-style blog with magazine layouts, reading progress bar, and dark mode.',
     image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop&q=80',
     rating: 4.6,
-    url: 'https://medium.com'
+    url: 'https://html5up.net/massively/live-demo'
   },
   {
     name: 'Apex Dashboard',
@@ -53,7 +53,7 @@ const TEMPLATES = [
     description: 'Admin dashboard with data visualization components, charts, and real-time widgets.',
     image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop&q=80',
     rating: 4.8,
-    url: 'https://linear.app'
+    url: 'https://html5up.net/solid-state/live-demo'
   },
   {
     name: 'Lumina',
@@ -61,7 +61,7 @@ const TEMPLATES = [
     description: 'Photography portfolio featuring lightbox galleries and masonry grid layouts.',
     image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&h=400&fit=crop&q=80',
     rating: 4.7,
-    url: 'https://unsplash.com'
+    url: 'https://html5up.net/multiverse/live-demo'
   },
   {
     name: 'Velocity',
@@ -69,7 +69,7 @@ const TEMPLATES = [
     description: 'Startup landing page with animated hero, feature sections, and testimonial carousels.',
     image: 'https://images.unsplash.com/photo-1557683311-eac922347aa1?w=600&h=400&fit=crop&q=80',
     rating: 4.8,
-    url: 'https://vercel.com'
+    url: 'https://html5up.net/stellar/live-demo'
   },
   {
     name: 'Artisan',
@@ -77,7 +77,7 @@ const TEMPLATES = [
     description: 'Handcrafted goods marketplace with product zoom and collection filtering.',
     image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop&q=80',
     rating: 4.5,
-    url: 'https://www.etsy.com'
+    url: 'https://html5up.net/overflow/live-demo'
   },
   {
     name: 'Prism',
@@ -85,7 +85,7 @@ const TEMPLATES = [
     description: 'Digital agency template with case study layouts and interactive service cards.',
     image: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=600&h=400&fit=crop&q=80',
     rating: 4.9,
-    url: 'https://www.framer.com'
+    url: 'https://html5up.net/spectral/live-demo'
   },
   {
     name: 'Zenith',
@@ -93,7 +93,7 @@ const TEMPLATES = [
     description: 'API documentation and developer tool landing page with code snippet previews.',
     image: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=600&h=400&fit=crop&q=80',
     rating: 4.7,
-    url: 'https://tailwindcss.com'
+    url: 'https://html5up.net/dimension/live-demo'
   },
   {
     name: 'Wanderlust',
@@ -101,7 +101,7 @@ const TEMPLATES = [
     description: 'Travel blog with immersive hero images, location tags, and Instagram-style grid.',
     image: 'https://images.unsplash.com/photo-1557682224-5b8590cd9ec5?w=600&h=400&fit=crop&q=80',
     rating: 4.6,
-    url: 'https://www.notion.so'
+    url: 'https://html5up.net/story/live-demo'
   },
   {
     name: 'Construct',
@@ -109,7 +109,7 @@ const TEMPLATES = [
     description: 'Corporate template with structured layouts, team showcases, and contact forms.',
     image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop&q=80',
     rating: 4.5,
-    url: 'https://www.squarespace.com'
+    url: 'https://html5up.net/editorial/live-demo'
   },
   {
     name: 'Pixel Studio',
@@ -117,7 +117,7 @@ const TEMPLATES = [
     description: 'Designer portfolio with drag-to-browse projects and animated case study reveals.',
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop&q=80',
     rating: 4.8,
-    url: 'https://dribbble.com'
+    url: 'https://html5up.net/paradigm-shift/live-demo'
   },
   {
     name: 'Bazaar',
@@ -125,7 +125,7 @@ const TEMPLATES = [
     description: 'Multi-vendor marketplace with seller profiles, ratings, and mega navigation.',
     image: 'https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=600&h=400&fit=crop&q=80',
     rating: 4.7,
-    url: 'https://www.shopify.com'
+    url: 'https://html5up.net/alpha/live-demo'
   },
   {
     name: 'Catalyst',
@@ -133,7 +133,7 @@ const TEMPLATES = [
     description: 'Product launch template with waitlist capture, countdown timer, and changelog.',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=400&fit=crop&q=80',
     rating: 4.9,
-    url: 'https://www.webflow.com'
+    url: 'https://html5up.net/eventually/live-demo'
   },
   {
     name: 'Ember',
@@ -141,7 +141,7 @@ const TEMPLATES = [
     description: 'Personal blog with newsletter integration, tag cloud, and reading-time estimates.',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&q=80',
     rating: 4.6,
-    url: 'https://ghost.org'
+    url: 'https://html5up.net/read-only/live-demo'
   },
   {
     name: 'Horizon',
@@ -149,7 +149,7 @@ const TEMPLATES = [
     description: 'Full-service studio template with horizontal scroll showcase and video backgrounds.',
     image: 'https://images.unsplash.com/photo-1614851099511-773084f6911d?w=600&h=400&fit=crop&q=80',
     rating: 4.8,
-    url: 'https://www.figma.com'
+    url: 'https://html5up.net/landed/live-demo'
   },
   {
     name: 'NovaPay',
@@ -157,7 +157,7 @@ const TEMPLATES = [
     description: 'Finance landing page with trust badges, security sections, and animated counters.',
     image: 'https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=600&h=400&fit=crop&q=80',
     rating: 4.7,
-    url: 'https://mercury.com'
+    url: 'https://html5up.net/prologue/live-demo'
   },
   {
     name: 'Atelier',
@@ -165,7 +165,7 @@ const TEMPLATES = [
     description: 'Architect & interior design portfolio with before-after sliders and project timelines.',
     image: 'https://images.unsplash.com/photo-1639762681057-408e52192e55?w=600&h=400&fit=crop&q=80',
     rating: 4.8,
-    url: 'https://www.behance.net'
+    url: 'https://html5up.net/aerial/live-demo'
   }
 ];
 
