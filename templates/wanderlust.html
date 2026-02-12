@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderlust — Travel Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#fff;color:#777;overflow-x:hidden;line-height:1.8}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #eee}
+.logo{font-family:'DM Serif Display',serif;font-size:1.4rem;color:#111}
+.logo span{color:#059669}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{font-size:.82rem;color:#999;transition:color .3s}nav a:hover{color:#111}
+.hero{height:80vh;position:relative;display:flex;align-items:flex-end;padding:3rem;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.65),transparent 60%)}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.hero-cat{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#2DD4BF;font-weight:600;margin-bottom:.5rem}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.2rem);color:#fff;line-height:1.15;margin-bottom:.6rem}
+.hero p{font-size:.9rem;color:rgba(255,255,255,0.75);margin-bottom:1rem;max-width:500px}
+.hero-meta{font-size:.78rem;color:rgba(255,255,255,0.5)}
+.destinations{padding:5rem 3rem;max-width:1100px;margin:0 auto}
+.destinations h2{font-family:'DM Serif Display',serif;font-size:1.8rem;color:#111;margin-bottom:2rem}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.dest{border-radius:12px;overflow:hidden;position:relative;aspect-ratio:3/4;cursor:pointer}
+.dest img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.dest:hover img{transform:scale(1.05)}
+.dest::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.5),transparent 50%)}
+.dest .info{position:absolute;bottom:1.2rem;left:1.2rem;z-index:2}
+.dest h3{font-family:'DM Serif Display',serif;font-size:1.1rem;color:#fff}
+.dest span{font-size:.72rem;color:rgba(255,255,255,0.6)}
+.posts{padding:3rem 3rem 5rem;max-width:1100px;margin:0 auto}
+.posts h2{font-family:'DM Serif Display',serif;font-size:1.8rem;color:#111;margin-bottom:2rem}
+.post-list{display:flex;flex-direction:column;gap:2rem}
+.post{display:grid;grid-template-columns:280px 1fr;gap:2rem;cursor:pointer;align-items:center}
+.post-img{width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden}
+.post-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.post:hover .post-img img{transform:scale(1.04)}
+.post-cat{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#059669;font-weight:600;margin-bottom:.2rem}
+.post h3{font-family:'DM Serif Display',serif;font-size:1.2rem;color:#111;line-height:1.3;margin-bottom:.3rem}
+.post p{font-size:.85rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:.3rem}
+.post .meta{font-size:.72rem;color:#bbb}
+.about{padding:5rem 3rem;background:#F0FDF4;display:flex;justify-content:center;gap:3rem;align-items:center;flex-wrap:wrap}
+.about-avatar{width:100px;height:100px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.about-avatar img{width:100%;height:100%;object-fit:cover}
+.about-text{max-width:500px}
+.about h2{font-family:'DM Serif Display',serif;font-size:1.3rem;color:#111;margin-bottom:.5rem}
+.about p{font-size:.88rem}
+footer{padding:2.5rem 3rem;text-align:center;font-size:.78rem;color:#bbb;border-top:1px solid #eee}
+@media(max-width:768px){.dest-grid{grid-template-columns:1fr 1fr}.post{grid-template-columns:1fr}nav ul{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="logo">Wander<span>lust</span></div><ul><li><a href="#destinations">Destinations</a></li><li><a href="#stories">Stories</a></li><li><a href="#about">About</a></li></ul></nav>
+
+<section class="hero"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80" alt="Mountains" loading="lazy"><div class="hero-content"><div class="hero-cat">Featured Journey</div><h1>48 Hours in the Swiss Alps: A Photographer's Guide</h1><p>From hidden alpine meadows to sunrise over the Matterhorn — this is Switzerland like you've never seen it.</p><div class="hero-meta">By Maya Santos · Dec 8, 2026 · 12 min read</div></div></section>
+
+<section class="destinations" id="destinations">
+  <h2>Popular Destinations</h2>
+  <div class="dest-grid">
+    <div class="dest"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=500&q=80" alt="Japan" loading="lazy"><div class="info"><h3>Japan</h3><span>24 stories</span></div></div>
+    <div class="dest"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=500&q=80" alt="Italy" loading="lazy"><div class="info"><h3>Italy</h3><span>18 stories</span></div></div>
+    <div class="dest"><img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=500&q=80" alt="Bali" loading="lazy"><div class="info"><h3>Bali</h3><span>15 stories</span></div></div>
+  </div>
+</section>
+
+<section class="posts" id="stories">
+  <h2>Recent Stories</h2>
+  <div class="post-list">
+    <div class="post"><div class="post-img"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=500&q=80" alt="Camp" loading="lazy"></div><div><div class="post-cat">Adventure</div><h3>Camping Under the Northern Lights in Iceland</h3><p>We drove the ring road in winter, chasing auroras and hot springs. Here's everything we learned and where to stop.</p><div class="meta">Nov 30, 2026 · 10 min read</div></div></div>
+    <div class="post"><div class="post-img"><img src="https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?w=500&q=80" alt="Beach" loading="lazy"></div><div><div class="post-cat">Guides</div><h3>The Ultimate Southeast Asia Backpacking Route</h3><p>3 months, 6 countries, $3000. Our detailed guide to budget travel through the most beautiful corners of Asia.</p><div class="meta">Nov 22, 2026 · 15 min read</div></div></div>
+    <div class="post"><div class="post-img"><img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=500&q=80" alt="Road" loading="lazy"></div><div><div class="post-cat">Road Trips</div><h3>Pacific Coast Highway: The Perfect 7-Day Itinerary</h3><p>From San Francisco to San Diego — the best stops, hidden beaches, and unforgettable viewpoints along PCH.</p><div class="meta">Nov 14, 2026 · 8 min read</div></div></div>
+  </div>
+</section>
+
+<section class="about" id="about"><div class="about-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" alt="Maya" loading="lazy"></div><div class="about-text"><h2>Hi, I'm Maya 👋</h2><p>I'm a photographer and travel writer who's visited 60+ countries. Wanderlust is my space to share honest guides, hidden gems, and the stories behind the photos. Thanks for reading!</p></div></section>
+<footer>© 2026 Wanderlust. A premium template by Templatez.</footer>
+</body>
+</html>

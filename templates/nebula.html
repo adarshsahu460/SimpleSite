@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nebula — SaaS Landing Page Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#6C3AED;--primary-light:#8B5CF6;--secondary:#06B6D4;--bg:#0B0F1A;--surface:#131929;--text:#E2E8F0;--text-muted:#94A3B8;--radius:12px}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(11,15,26,0.8);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06)}
+nav .logo{font-weight:800;font-size:1.3rem;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{font-size:.9rem;color:var(--text-muted);transition:color .3s}
+nav a:hover{color:#fff}
+.nav-cta{padding:.5rem 1.5rem;border-radius:100px;background:var(--primary);color:#fff!important;font-weight:600;font-size:.85rem}
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(108,58,237,0.25),transparent 70%);top:-150px;right:-100px;filter:blur(80px);animation:drift 12s ease-in-out infinite alternate}
+.hero::after{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,0.2),transparent 70%);bottom:-100px;left:-100px;filter:blur(80px);animation:drift 15s ease-in-out infinite alternate-reverse}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,-30px) scale(1.1)}}
+.hero-content{position:relative;z-index:1;max-width:750px}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.08;letter-spacing:-.04em;margin-bottom:1.2rem}
+.hero h1 span{background:linear-gradient(135deg,var(--primary-light),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.15rem;color:var(--text-muted);max-width:550px;margin:0 auto 2.5rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:.85rem 2.2rem;border-radius:100px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:transform .2s,box-shadow .3s}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;box-shadow:0 4px 25px rgba(108,58,237,0.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 35px rgba(108,58,237,0.5)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.15)}
+.btn-outline:hover{border-color:var(--primary-light);background:rgba(108,58,237,0.08)}
+/* FEATURES */
+.features{padding:6rem 2rem;max-width:1100px;margin:0 auto}
+.section-label{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--primary-light);margin-bottom:.5rem}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;letter-spacing:-.03em;margin-bottom:3rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.feature-card{padding:2rem;border-radius:var(--radius);background:var(--surface);border:1px solid rgba(255,255,255,0.06);transition:border-color .3s,transform .3s}
+.feature-card:hover{border-color:rgba(108,58,237,0.3);transform:translateY(-4px)}
+.feature-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(108,58,237,0.2),rgba(6,182,212,0.15));display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+.feature-card h3{font-size:1.1rem;font-weight:600;margin-bottom:.5rem}
+.feature-card p{font-size:.9rem;color:var(--text-muted);line-height:1.6}
+/* PRICING */
+.pricing{padding:6rem 2rem;text-align:center}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:950px;margin:0 auto}
+.price-card{padding:2.5rem 2rem;border-radius:var(--radius);background:var(--surface);border:1px solid rgba(255,255,255,0.06);text-align:left;position:relative;transition:border-color .3s}
+.price-card.popular{border-color:var(--primary);box-shadow:0 0 40px rgba(108,58,237,0.15)}
+.price-card.popular::before{content:'Popular';position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 16px;border-radius:100px;background:var(--primary);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#fff}
+.price-label{font-size:.85rem;font-weight:600;color:var(--text-muted);margin-bottom:.5rem}
+.price-amount{font-size:3rem;font-weight:800;letter-spacing:-.04em;margin-bottom:.5rem}
+.price-amount span{font-size:1rem;font-weight:400;color:var(--text-muted)}
+.price-desc{font-size:.85rem;color:var(--text-muted);margin-bottom:1.5rem;line-height:1.5}
+.price-features{list-style:none;margin-bottom:2rem}
+.price-features li{font-size:.88rem;padding:.4rem 0;color:var(--text-muted);display:flex;align-items:center;gap:.5rem}
+.price-features li::before{content:'✓';color:var(--secondary);font-weight:700}
+.price-btn{width:100%;padding:.75rem;border-radius:100px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:var(--text);font-weight:600;font-size:.9rem;cursor:pointer;transition:all .3s}
+.price-card.popular .price-btn{background:var(--primary);border-color:var(--primary);color:#fff}
+.price-btn:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+/* FOOTER */
+footer{padding:3rem 2rem;text-align:center;border-top:1px solid rgba(255,255,255,0.06);color:var(--text-muted);font-size:.85rem}
+@media(max-width:768px){nav ul{display:none}.features-grid,.pricing-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Nebula</div>
+  <ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#">Docs</a></li></ul>
+  <a href="#" class="nav-cta">Get Started</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Ship your next big <span>SaaS idea</span> in days, not months</h1>
+    <p>Nebula is the ultimate landing page template for startups who want to convert visitors into customers with a design that means business.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary">Start Free Trial</button>
+      <button class="btn btn-outline">Watch Demo →</button>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-label">Features</div>
+  <h2 class="section-title">Everything you need to launch</h2>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon">⚡</div><h3>Lightning Fast</h3><p>Optimized for performance with lazy loading, code splitting, and edge caching out of the box.</p></div>
+    <div class="feature-card"><div class="feature-icon">🎨</div><h3>Pixel Perfect</h3><p>Every component designed with obsessive attention to spacing, typography, and visual hierarchy.</p></div>
+    <div class="feature-card"><div class="feature-icon">🔒</div><h3>Enterprise Security</h3><p>Built-in authentication, role-based access, and end-to-end encryption for your peace of mind.</p></div>
+    <div class="feature-card"><div class="feature-icon">📊</div><h3>Analytics Built-in</h3><p>Track conversions, user behavior, and revenue metrics with our integrated analytics dashboard.</p></div>
+    <div class="feature-card"><div class="feature-icon">🌐</div><h3>Global CDN</h3><p>Content delivered from 300+ edge locations worldwide for sub-50ms response times everywhere.</p></div>
+    <div class="feature-card"><div class="feature-icon">🔌</div><h3>API First</h3><p>RESTful and GraphQL APIs with comprehensive documentation and SDKs in every major language.</p></div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2 class="section-title">Simple, transparent pricing</h2>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-label">Starter</div>
+      <div class="price-amount">$0<span>/mo</span></div>
+      <p class="price-desc">Perfect for side projects and testing the waters.</p>
+      <ul class="price-features"><li>Up to 1,000 users</li><li>5 GB storage</li><li>Basic analytics</li><li>Community support</li></ul>
+      <button class="price-btn">Get Started</button>
+    </div>
+    <div class="price-card popular">
+      <div class="price-label">Pro</div>
+      <div class="price-amount">$29<span>/mo</span></div>
+      <p class="price-desc">For growing teams that need more power and flexibility.</p>
+      <ul class="price-features"><li>Unlimited users</li><li>100 GB storage</li><li>Advanced analytics</li><li>Priority support</li><li>Custom domain</li></ul>
+      <button class="price-btn">Start Free Trial</button>
+    </div>
+    <div class="price-card">
+      <div class="price-label">Enterprise</div>
+      <div class="price-amount">$99<span>/mo</span></div>
+      <p class="price-desc">For organizations that demand the best in class.</p>
+      <ul class="price-features"><li>Everything in Pro</li><li>Unlimited storage</li><li>SSO & SAML</li><li>Dedicated support</li><li>SLA guarantee</li></ul>
+      <button class="price-btn">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Nebula. A premium template by Templatez.</p>
+</footer>
+</body>
+</html>

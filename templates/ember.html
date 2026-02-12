@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember — Personal Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#FEFDFB;color:#888;overflow-x:hidden;line-height:1.8}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 0;display:flex;justify-content:center;align-items:center;background:rgba(254,253,251,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,0.04)}
+nav .inner{max-width:680px;width:100%;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Newsreader',serif;font-weight:700;font-size:1.3rem;color:#1A1A1A}
+nav ul{list-style:none;display:flex;gap:1.5rem}
+nav a{font-size:.82rem;color:#999;transition:color .3s}nav a:hover{color:#1A1A1A}
+main{max-width:680px;margin:0 auto;padding:7rem 1.5rem 4rem}
+.intro{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(0,0,0,0.06)}
+.intro h1{font-family:'Newsreader',serif;font-size:2rem;font-weight:700;color:#1A1A1A;margin-bottom:.3rem}
+.intro p{font-size:.95rem}
+.post-item{padding:1.8rem 0;border-bottom:1px solid rgba(0,0,0,0.04)}
+.post-item:first-child{padding-top:0}
+.post-date{font-size:.72rem;color:#bbb;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem}
+.post-item h2{font-family:'Newsreader',serif;font-size:1.3rem;font-weight:600;color:#1A1A1A;line-height:1.35;margin-bottom:.3rem;transition:color .3s}
+.post-item:hover h2{color:#B45309}
+.post-item p{font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:.5rem}
+.read-more{font-size:.8rem;color:#B45309;font-weight:500}
+.post-tags{display:flex;gap:.4rem;margin-top:.5rem}
+.tag{padding:.15rem .6rem;border-radius:4px;background:rgba(180,83,9,0.06);font-size:.68rem;color:#B45309;font-weight:500}
+.sidebar{max-width:680px;margin:0 auto;padding:0 1.5rem 4rem}
+.sidebar-section{padding:1.5rem;border-radius:12px;background:#F9F7F4;margin-bottom:1.5rem}
+.sidebar-section h3{font-family:'Newsreader',serif;font-size:1.05rem;font-weight:600;color:#1A1A1A;margin-bottom:.8rem}
+.about-row{display:flex;gap:1rem;align-items:center}
+.about-av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#B45309,#F59E0B);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Newsreader',serif;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.about-row p{font-size:.82rem;color:#888}
+.topics{display:flex;flex-wrap:wrap;gap:.4rem}
+.topic{padding:.3rem .8rem;border-radius:6px;border:1px solid #e8e4de;font-size:.75rem;color:#888;transition:all .2s;cursor:pointer}
+.topic:hover{background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+.nl-box{max-width:680px;margin:0 auto;padding:2.5rem;background:#1A1A1A;border-radius:14px;text-align:center;margin-bottom:3rem}
+.nl-box h3{font-family:'Newsreader',serif;font-size:1.3rem;color:#fff;margin-bottom:.3rem}
+.nl-box p{font-size:.85rem;color:#888;margin-bottom:1.2rem}
+.nl-form{display:flex;gap:.4rem;max-width:360px;margin:0 auto}
+.nl-form input{flex:1;padding:.65rem 1rem;border-radius:8px;border:1px solid #333;background:#2A2A2A;color:#fff;font-family:inherit;font-size:.82rem;outline:none}
+.nl-form button{padding:.65rem 1.2rem;border-radius:8px;background:#B45309;color:#fff;border:none;font-weight:600;font-size:.82rem;cursor:pointer;font-family:inherit}
+footer{max-width:680px;margin:0 auto;padding:2rem 1.5rem;text-align:center;font-size:.75rem;color:#ccc;border-top:1px solid rgba(0,0,0,0.04)}
+@media(max-width:500px){nav ul{display:none}.nl-form{flex-direction:column}}
+</style>
+</head>
+<body>
+<nav><div class="inner"><div class="logo">Ember</div><ul><li><a href="#">Writing</a></li><li><a href="#">About</a></li><li><a href="#">Newsletter</a></li></ul></div></nav>
+
+<main>
+  <div class="intro"><h1>Thoughts on design, code, and the creative process.</h1><p>A personal blog by Alex Rivera — exploring the intersection of technology and human experience.</p></div>
+
+  <div class="post-item"><div class="post-date">December 12, 2026</div><h2>The Paradox of Choice in Design Systems</h2><p>When a component library has too many variants, it paralyzes designers instead of empowering them. Here's how we reduced our token system by 60% and shipped faster.</p><span class="read-more">Read essay →</span><div class="post-tags"><span class="tag">Design</span><span class="tag">Systems</span></div></div>
+
+  <div class="post-item"><div class="post-date">November 28, 2026</div><h2>Why I Stopped Using Frameworks for Side Projects</h2><p>After years of reaching for React for everything, I went back to vanilla HTML, CSS, and JS. The result? Faster sites, less complexity, and more fun.</p><span class="read-more">Read essay →</span><div class="post-tags"><span class="tag">Code</span><span class="tag">Opinion</span></div></div>
+
+  <div class="post-item"><div class="post-date">November 15, 2026</div><h2>On Writing as a Form of Thinking</h2><p>I don't write to share what I know — I write to discover what I think. A reflection on why every developer should have a blog, even if nobody reads it.</p><span class="read-more">Read essay →</span><div class="post-tags"><span class="tag">Writing</span><span class="tag">Process</span></div></div>
+
+  <div class="post-item"><div class="post-date">October 30, 2026</div><h2>The Stack I Use in 2026 (And Why)</h2><p>My current toolkit for building web products: from editor setup and terminal config to deployment pipeline. Updated for 2026 with honest opinions.</p><span class="read-more">Read essay →</span><div class="post-tags"><span class="tag">Tools</span><span class="tag">Workflow</span></div></div>
+
+  <div class="post-item"><div class="post-date">October 18, 2026</div><h2>Lessons from 10 Years of Shipping Products</h2><p>The most important things I've learned about building things that last: simplicity wins, taste matters, and users don't care about your tech stack.</p><span class="read-more">Read essay →</span><div class="post-tags"><span class="tag">Career</span><span class="tag">Craft</span></div></div>
+</main>
+
+<div class="sidebar">
+  <div class="sidebar-section"><h3>About</h3><div class="about-row"><div class="about-av">AR</div><p><strong style="color:#1A1A1A">Alex Rivera</strong> — Product designer &amp; developer based in Portland. Previously at Stripe, now building independent software.</p></div></div>
+  <div class="sidebar-section"><h3>Topics</h3><div class="topics"><span class="topic">Design</span><span class="topic">Code</span><span class="topic">Writing</span><span class="topic">Tools</span><span class="topic">Career</span><span class="topic">Process</span><span class="topic">Opinion</span><span class="topic">Books</span></div></div>
+</div>
+
+<div style="max-width:680px;margin:0 auto;padding:0 1.5rem"><div class="nl-box"><h3>Subscribe to Ember</h3><p>Weekly essays on design, code, and craft. No spam. Unsubscribe anytime.</p><div class="nl-form"><input type="email" placeholder="your@email.com"><button>Subscribe</button></div></div></div>
+
+<footer>© 2026 Ember. A premium template by Templatez.</footer>
+</body>
+</html>

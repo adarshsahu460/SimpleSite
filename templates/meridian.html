@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian — Creative Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0E0E10;color:#888;overflow-x:hidden;line-height:1.7}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(14,14,16,0.75);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.05)}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;color:#fff;letter-spacing:-.02em}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{font-size:.85rem;color:#666;transition:color .3s}nav a:hover{color:#fff}
+.hero{min-height:100vh;display:flex;align-items:center;padding:6rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(239,68,68,0.12),transparent 70%);top:-200px;right:-100px;filter:blur(80px)}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,7vw,6rem);font-weight:700;color:#fff;line-height:.98;letter-spacing:-.05em;margin-bottom:1.5rem}
+.hero h1 span{color:#EF4444}
+.hero p{font-size:1.15rem;max-width:500px;margin-bottom:2.5rem;color:#666}
+.hero-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2.2rem;border-radius:100px;background:#EF4444;color:#fff;font-weight:600;font-size:.9rem;transition:transform .2s,box-shadow .3s}
+.hero-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(239,68,68,0.3)}
+.services{padding:6rem 3rem;max-width:1100px;margin:0 auto}
+.services h2{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;color:#fff;letter-spacing:-.03em;margin-bottom:3rem}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.service{padding:2.5rem;border-radius:16px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);transition:border-color .3s,background .3s}
+.service:hover{border-color:rgba(239,68,68,0.3);background:rgba(239,68,68,0.03)}
+.service-num{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:rgba(255,255,255,0.08);margin-bottom:1rem}
+.service h3{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:600;color:#fff;margin-bottom:.5rem}
+.service p{font-size:.88rem;color:#666;line-height:1.7}
+.team{padding:6rem 3rem;max-width:1100px;margin:0 auto}
+.team h2{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:#fff;letter-spacing:-.03em;margin-bottom:3rem}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.member{text-align:center}
+.member-avatar{width:100%;aspect-ratio:1;border-radius:16px;margin-bottom:1rem;overflow:hidden}
+.member-avatar div{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:rgba(255,255,255,0.6)}
+.member h3{font-size:.9rem;font-weight:600;color:#fff}
+.member p{font-size:.78rem;color:#555}
+.cta{padding:6rem 3rem;text-align:center}
+.cta h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:#fff;letter-spacing:-.04em;margin-bottom:1rem}
+.cta p{color:#666;margin-bottom:2rem;max-width:400px;margin-left:auto;margin-right:auto}
+footer{padding:2.5rem 3rem;text-align:center;font-size:.8rem;color:#444;border-top:1px solid rgba(255,255,255,0.05)}
+@media(max-width:768px){.services-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:repeat(2,1fr)}nav ul{display:none}nav{padding:1rem 1.5rem}}
+</style>
+</head>
+<body>
+<nav><div class="logo">Meridian</div><ul><li><a href="#services">Services</a></li><li><a href="#team">Team</a></li><li><a href="#">Contact</a></li></ul><a href="#" class="hero-btn" style="padding:.45rem 1.2rem;font-size:.8rem">Let's Talk</a></nav>
+
+<section class="hero"><div class="hero-inner"><h1>We Build Brands That <span>Move</span> People</h1><p>Meridian is a creative agency specializing in brand strategy, digital design, and immersive experiences for ambitious companies.</p><a href="#services" class="hero-btn">Our Services →</a></div></section>
+
+<section class="services" id="services">
+  <h2>What We Do</h2>
+  <div class="services-grid">
+    <div class="service"><div class="service-num">01</div><h3>Brand Strategy</h3><p>We define your brand's positioning, voice, and visual identity to create lasting impressions in crowded markets.</p></div>
+    <div class="service"><div class="service-num">02</div><h3>Digital Design</h3><p>From websites to apps, we craft pixel-perfect interfaces that delight users and drive business results.</p></div>
+    <div class="service"><div class="service-num">03</div><h3>Motion & Video</h3><p>Bring your brand to life with cinematic motion graphics, product videos, and social media content.</p></div>
+    <div class="service"><div class="service-num">04</div><h3>Development</h3><p>We build performant, accessible, and scalable web applications using modern technologies.</p></div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <h2>The Team</h2>
+  <div class="team-grid">
+    <div class="member"><div class="member-avatar"><div style="background:linear-gradient(135deg,#EF4444,#F97316)">AK</div></div><h3>Alex Kim</h3><p>Creative Director</p></div>
+    <div class="member"><div class="member-avatar"><div style="background:linear-gradient(135deg,#8B5CF6,#EC4899)">SL</div></div><h3>Sara Lee</h3><p>Lead Designer</p></div>
+    <div class="member"><div class="member-avatar"><div style="background:linear-gradient(135deg,#3B82F6,#06B6D4)">MC</div></div><h3>Max Chen</h3><p>Tech Lead</p></div>
+    <div class="member"><div class="member-avatar"><div style="background:linear-gradient(135deg,#10B981,#34D399)">JR</div></div><h3>Jess Rivera</h3><p>Strategist</p></div>
+  </div>
+</section>
+
+<section class="cta"><h2>Ready to start your next project?</h2><p>We'd love to hear about your vision and explore how we can bring it to life.</p><a href="#" class="hero-btn">Get in Touch →</a></section>
+<footer>© 2026 Meridian. A premium template by Templatez.</footer>
+</body>
+</html>

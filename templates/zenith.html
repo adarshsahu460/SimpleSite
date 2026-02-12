@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith — Developer Tools Template</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#09090B;color:#A1A1AA;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(9,9,11,0.8);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.06)}
+.logo{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem;color:#fff}
+.logo span{color:#F59E0B}
+nav ul{list-style:none;display:flex;gap:1.8rem}
+nav a{font-size:.85rem;color:#71717A;transition:color .3s}nav a:hover{color:#fff}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 4rem;position:relative}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(245,158,11,0.1),transparent 70%);filter:blur(60px);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem;border-radius:100px;border:1px solid rgba(245,158,11,0.2);font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#F59E0B;margin-bottom:2rem}
+.hero h1{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:700;color:#FAFAFA;line-height:1.1;letter-spacing:-.04em;margin-bottom:1rem}
+.hero h1 span{color:#F59E0B}
+.hero p{font-size:1.05rem;max-width:500px;margin:0 auto 2.5rem;line-height:1.7}
+.hero-code{max-width:600px;margin:3rem auto 0;background:#18181B;border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;text-align:left}
+.code-header{padding:.6rem 1rem;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.06);display:flex;gap:.4rem}
+.code-dot{width:10px;height:10px;border-radius:50%;background:#27272A}
+.code-body{padding:1.2rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.8;color:#71717A}
+.code-body .kw{color:#F59E0B}
+.code-body .fn{color:#38BDF8}
+.code-body .str{color:#4ADE80}
+.code-body .cm{color:#3F3F46}
+.docs{padding:6rem 2rem;max-width:900px;margin:0 auto}
+.docs h2{font-size:2rem;font-weight:700;color:#FAFAFA;margin-bottom:1rem;letter-spacing:-.03em}
+.docs>p{margin-bottom:3rem;line-height:1.7}
+.endpoint{background:#18181B;border:1px solid rgba(255,255,255,0.06);border-radius:10px;margin-bottom:1rem;overflow:hidden}
+.endpoint-header{padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;cursor:pointer}
+.method{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:6px}
+.method-get{background:rgba(34,197,94,0.15);color:#4ADE80}
+.method-post{background:rgba(59,130,246,0.15);color:#60A5FA}
+.method-del{background:rgba(239,68,68,0.15);color:#F87171}
+.endpoint-path{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#D4D4D8}
+.endpoint-desc{font-size:.8rem;color:#52525B;margin-left:auto}
+.sdks{padding:5rem 2rem;text-align:center}
+.sdks h2{font-size:2rem;font-weight:700;color:#FAFAFA;margin-bottom:1rem;letter-spacing:-.03em}
+.sdks>p{margin-bottom:3rem}
+.sdk-grid{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;max-width:700px;margin:0 auto}
+.sdk{padding:1rem 2rem;border-radius:10px;background:#18181B;border:1px solid rgba(255,255,255,0.06);font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:500;color:#D4D4D8;transition:border-color .3s,color .3s}
+.sdk:hover{border-color:#F59E0B;color:#F59E0B}
+footer{padding:3rem 2rem;text-align:center;border-top:1px solid rgba(255,255,255,0.05);font-size:.8rem;color:#3F3F46}
+@media(max-width:768px){nav ul{display:none}.hero-code{margin:2rem 1rem 0}}
+</style>
+</head>
+<body>
+<nav><div class="logo"><span>&gt;</span> zenith</div><ul><li><a href="#">Docs</a></li><li><a href="#">API</a></li><li><a href="#">SDKs</a></li><li><a href="#">Changelog</a></li></ul><a href="#" style="font-size:.85rem;color:#F59E0B">Dashboard →</a></nav>
+
+<section class="hero">
+  <div class="hero-badge">v3.2 — Now with GraphQL Support</div>
+  <h1>The API platform for <span>modern</span> developers</h1>
+  <p>Build, document, test, and scale your APIs with an elegant developer experience from day one.</p>
+  <div style="display:flex;gap:1rem;justify-content:center"><a href="#" style="padding:.75rem 2rem;border-radius:10px;background:#F59E0B;color:#000;font-weight:600;font-size:.9rem">Get API Key</a><a href="#" style="padding:.75rem 2rem;border-radius:10px;border:1px solid rgba(255,255,255,0.1);color:#fff;font-size:.9rem;font-weight:500">Read Docs</a></div>
+  <div class="hero-code">
+    <div class="code-header"><div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div></div>
+    <div class="code-body">
+      <span class="cm">// Initialize the client</span><br>
+      <span class="kw">import</span> { <span class="fn">Zenith</span> } <span class="kw">from</span> <span class="str">'@zenith/sdk'</span>;<br><br>
+      <span class="kw">const</span> client = <span class="kw">new</span> <span class="fn">Zenith</span>(<span class="str">'your_api_key'</span>);<br><br>
+      <span class="kw">const</span> response = <span class="kw">await</span> client.<span class="fn">query</span>({<br>
+      &nbsp;&nbsp;model: <span class="str">'gpt-4'</span>,<br>
+      &nbsp;&nbsp;prompt: <span class="str">'Explain quantum computing'</span><br>
+      });<br><br>
+      console.<span class="fn">log</span>(response.data); <span class="cm">// ✓ Done</span>
+    </div>
+  </div>
+</section>
+
+<section class="docs">
+  <h2>API Reference</h2>
+  <p>Explore our RESTful endpoints. Full OpenAPI spec available for download.</p>
+  <div class="endpoint"><div class="endpoint-header"><span class="method method-get">GET</span><span class="endpoint-path">/v1/models</span><span class="endpoint-desc">List available models</span></div></div>
+  <div class="endpoint"><div class="endpoint-header"><span class="method method-post">POST</span><span class="endpoint-path">/v1/completions</span><span class="endpoint-desc">Create a completion</span></div></div>
+  <div class="endpoint"><div class="endpoint-header"><span class="method method-post">POST</span><span class="endpoint-path">/v1/embeddings</span><span class="endpoint-desc">Generate embeddings</span></div></div>
+  <div class="endpoint"><div class="endpoint-header"><span class="method method-get">GET</span><span class="endpoint-path">/v1/usage</span><span class="endpoint-desc">Check usage quota</span></div></div>
+  <div class="endpoint"><div class="endpoint-header"><span class="method method-del">DEL</span><span class="endpoint-path">/v1/keys/{id}</span><span class="endpoint-desc">Revoke an API key</span></div></div>
+</section>
+
+<section class="sdks">
+  <h2>SDKs for every stack</h2>
+  <p>First-class support for the languages your team already uses.</p>
+  <div class="sdk-grid">
+    <div class="sdk">JavaScript</div><div class="sdk">Python</div><div class="sdk">Go</div><div class="sdk">Rust</div><div class="sdk">Ruby</div><div class="sdk">Java</div><div class="sdk">Swift</div><div class="sdk">PHP</div>
+  </div>
+</section>
+
+<footer>© 2026 Zenith. A premium template by Templatez.</footer>
+</body>
+</html>

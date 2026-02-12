@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prism — Digital Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#FAFAFA;color:#555;overflow-x:hidden;line-height:1.7}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(250,250,250,0.85);backdrop-filter:blur(16px);border-bottom:1px solid #eee}
+.logo{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.2rem;color:#111;letter-spacing:-.03em}
+.logo span{color:#7C3AED}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{font-size:.85rem;color:#888;transition:color .3s}nav a:hover{color:#111}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.8rem;border-radius:10px;background:#7C3AED;color:#fff;font-weight:600;font-size:.85rem;transition:transform .2s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(124,58,237,0.3)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:6rem 3rem;max-width:1200px;margin:0 auto}
+.hero-text{flex:1}
+.hero h1{font-family:'Outfit',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;color:#111;line-height:1.05;letter-spacing:-.04em;margin-bottom:1rem}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#7C3AED,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.05rem;max-width:450px;margin-bottom:2rem}
+.hero-visual{flex:1;display:flex;justify-content:center;align-items:center}
+.hero-card{width:320px;height:380px;border-radius:20px;background:linear-gradient(145deg,#7C3AED,#A78BFA);position:relative;box-shadow:0 30px 60px rgba(124,58,237,0.15);transform:rotate(3deg)}
+.hero-card::before{content:'';position:absolute;top:20px;left:20px;right:20px;bottom:20px;border-radius:14px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08)}
+.work{padding:6rem 3rem;max-width:1200px;margin:0 auto}
+.section-label{font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#7C3AED;margin-bottom:.5rem}
+.work h2{font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:800;color:#111;letter-spacing:-.03em;margin-bottom:2.5rem}
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.case{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:16/10;cursor:pointer}
+.case-bg{width:100%;height:100%;display:flex;align-items:flex-end;padding:2rem;position:relative;transition:transform .4s}
+.case:hover .case-bg{transform:scale(1.03)}
+.case-info{position:relative;z-index:2}
+.case h3{font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+.case p{font-size:.82rem;color:rgba(255,255,255,0.7)}
+.case::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent);z-index:1}
+.process{padding:6rem 3rem;max-width:1000px;margin:0 auto;text-align:center}
+.process h2{font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:800;color:#111;letter-spacing:-.03em;margin-bottom:3rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.step-num{font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,#7C3AED,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
+.step h3{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;color:#111;margin-bottom:.3rem}
+.step p{font-size:.82rem}
+.cta-section{padding:6rem 3rem;text-align:center}
+.cta-box{max-width:700px;margin:0 auto;padding:4rem;background:#111;border-radius:24px;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:#7C3AED;filter:blur(120px);opacity:.3;top:-100px;right:-50px}
+.cta-box h2{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;color:#fff;margin-bottom:.8rem;position:relative}
+.cta-box p{color:#888;margin-bottom:2rem;position:relative}
+footer{padding:2.5rem 3rem;text-align:center;font-size:.8rem;color:#aaa;border-top:1px solid #eee}
+@media(max-width:768px){.hero{flex-direction:column;text-align:center;gap:2rem}.hero p{margin-left:auto;margin-right:auto}.hero-visual{order:-1}.hero-card{width:220px;height:260px}.work-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}nav ul{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="logo"><span>P</span>rism</div><ul><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li><li><a href="#">Contact</a></li></ul><a href="#" class="btn">Start Project</a></nav>
+
+<section class="hero">
+<div class="hero-text"><h1>We craft <em>digital experiences</em> that convert</h1><p>Prism is a digital agency that combines strategy, design, and technology to build products people love.</p><a href="#work" class="btn">View Our Work →</a></div>
+<div class="hero-visual"><div class="hero-card"></div></div>
+</section>
+
+<section class="work" id="work">
+  <div class="section-label">Selected Work</div>
+  <h2>Case Studies</h2>
+  <div class="work-grid">
+    <div class="case"><div class="case-bg" style="background:linear-gradient(135deg,#F97316,#EF4444)"><div class="case-info"><h3>Bloom Health</h3><p>Brand Identity &amp; Web Platform</p></div></div></div>
+    <div class="case"><div class="case-bg" style="background:linear-gradient(135deg,#3B82F6,#06B6D4)"><div class="case-info"><h3>TidePool Finance</h3><p>Dashboard Design &amp; Frontend</p></div></div></div>
+    <div class="case"><div class="case-bg" style="background:linear-gradient(135deg,#10B981,#2DD4BF)"><div class="case-info"><h3>EcoTrack</h3><p>Mobile App &amp; Brand System</p></div></div></div>
+    <div class="case"><div class="case-bg" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)"><div class="case-info"><h3>Verse Music</h3><p>Marketing Site &amp; Motion Design</p></div></div></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="section-label">Our Process</div>
+  <h2>How We Work</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><h3>Discover</h3><p>Research, stakeholder interviews, and strategic planning</p></div>
+    <div class="step"><div class="step-num">02</div><h3>Design</h3><p>Wireframes, prototypes, and high-fidelity mockups</p></div>
+    <div class="step"><div class="step-num">03</div><h3>Develop</h3><p>Clean code, modern stack, rigorous testing</p></div>
+    <div class="step"><div class="step-num">04</div><h3>Deploy</h3><p>Launch, monitor, and iterate based on data</p></div>
+  </div>
+</section>
+
+<section class="cta-section"><div class="cta-box"><h2>Let's build something great</h2><p>We partner with forward-thinking brands to create impactful digital solutions.</p><a href="#" class="btn" style="background:#7C3AED">Start a Conversation →</a></div></section>
+<footer>© 2026 Prism Digital. A premium template by Templatez.</footer>
+</body>
+</html>

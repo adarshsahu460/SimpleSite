@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon — Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0A0A0A;color:#999;overflow-x:hidden;line-height:1.7}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:#fff;text-transform:uppercase;letter-spacing:.1em}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{font-size:.8rem;color:#fff;text-transform:uppercase;letter-spacing:.08em;opacity:.6;transition:opacity .3s}nav a:hover{opacity:1}
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(180deg,#0A0A0A 0%,#1a1a2e 50%,#0A0A0A 100%);z-index:0}
+.hero-bg::before{content:'';position:absolute;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80') center/cover;opacity:.15;mix-blend-mode:luminosity}
+.hero-content{position:relative;z-index:2}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,9vw,8rem);font-weight:800;color:#fff;line-height:.9;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero p{font-size:1rem;max-width:480px;margin:0 auto 2.5rem;color:#666}
+.hero-cta{display:inline-flex;align-items:center;gap:.8rem;font-size:.85rem;color:#fff;text-transform:uppercase;letter-spacing:.1em;font-weight:500}
+.hero-cta span{display:inline-block;width:50px;height:1px;background:#fff;transition:width .3s}
+.hero-cta:hover span{width:80px}
+.scroll-line{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);width:1px;height:60px;background:linear-gradient(to bottom,transparent,#666);z-index:2}
+.reel{padding:8rem 3rem;max-width:1200px;margin:0 auto}
+.reel-header{display:flex;justify-content:space-between;align-items:end;margin-bottom:3rem}
+.reel h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:-.02em}
+.reel-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.reel-item{aspect-ratio:16/10;border-radius:12px;overflow:hidden;position:relative;cursor:pointer}
+.reel-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .6s;filter:grayscale(80%)}
+.reel-item:hover img{transform:scale(1.05);filter:grayscale(0%)}
+.reel-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.5),transparent)}
+.reel-item .info{position:absolute;bottom:1.5rem;left:1.5rem;z-index:2}
+.reel-item h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;text-transform:uppercase}
+.reel-item p{font-size:.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:.08em}
+.manifesto{padding:8rem 3rem;text-align:center;max-width:800px;margin:0 auto}
+.manifesto h2{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;color:#fff;line-height:1.4;margin-bottom:1.5rem}
+.manifesto p{font-size:.95rem;color:#666;max-width:550px;margin:0 auto}
+.clients{padding:4rem 3rem;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06)}
+.clients-inner{max-width:900px;margin:0 auto;display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:2rem}
+.client{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:#333;text-transform:uppercase;letter-spacing:.05em;transition:color .3s}
+.client:hover{color:#fff}
+.contact{padding:8rem 3rem;text-align:center}
+.contact h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,4rem);font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:-.03em;margin-bottom:1rem}
+.contact p{color:#555;margin-bottom:2rem}
+.contact-btn{display:inline-flex;padding:1rem 3rem;border:1px solid #fff;border-radius:100px;color:#fff;font-family:'Syne',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;transition:background .3s,color .3s}
+.contact-btn:hover{background:#fff;color:#0A0A0A}
+footer{padding:2rem 3rem;text-align:center;font-size:.75rem;color:#333}
+@media(max-width:768px){nav ul{display:none}.reel-grid{grid-template-columns:1fr}nav{padding:1rem 1.5rem}}
+</style>
+</head>
+<body>
+<nav><div class="logo">Horizon</div><ul><li><a href="#reel">Work</a></li><li><a href="#">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+
+<section class="hero"><div class="hero-bg"></div><div class="hero-content"><h1>We Create<br>Bold Visions</h1><p>A creative studio at the intersection of design, technology, and culture. We build digital experiences that push boundaries.</p><a href="#reel" class="hero-cta"><span></span> Explore Work</a></div><div class="scroll-line"></div></section>
+
+<section class="reel" id="reel">
+  <div class="reel-header"><h2>Selected Projects</h2></div>
+  <div class="reel-grid">
+    <div class="reel-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80" alt="Project" loading="lazy"><div class="info"><h3>Aethon Studios</h3><p>Brand &amp; Digital</p></div></div>
+    <div class="reel-item"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80" alt="Project" loading="lazy"><div class="info"><h3>NeonWave</h3><p>Interactive Experience</p></div></div>
+    <div class="reel-item"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80" alt="Project" loading="lazy"><div class="info"><h3>Flux Capital</h3><p>Web Platform</p></div></div>
+    <div class="reel-item"><img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80" alt="Project" loading="lazy"><div class="info"><h3>Meridian Labs</h3><p>Product Design</p></div></div>
+  </div>
+</section>
+
+<section class="manifesto"><h2>"Good design is not about decoration. It's about making ideas visible and giving them the space to resonate."</h2><p>We believe in the power of restraint, the beauty of systems, and the impact of intentional craft.</p></section>
+
+<section class="clients"><div class="clients-inner"><span class="client">Nike</span><span class="client">Apple</span><span class="client">Spotify</span><span class="client">Tesla</span><span class="client">Airbnb</span><span class="client">Stripe</span></div></section>
+
+<section class="contact" id="contact"><h2>Let's Work Together</h2><p>Got a project in mind? We'd love to hear from you.</p><a href="#" class="contact-btn">Get in Touch</a></section>
+<footer>© 2026 Horizon Studio. A premium template by Templatez.</footer>
+</body>
+</html>

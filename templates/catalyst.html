@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalyst — Product Launch Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#050505;color:#999;overflow-x:hidden;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(236,72,153,0.12),transparent 60%)}
+.hero-eyebrow{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:#EC4899;margin-bottom:2rem}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,8vw,7rem);font-weight:800;color:#fff;line-height:.95;letter-spacing:-.05em;margin-bottom:1.5rem}
+.hero h1 span{background:linear-gradient(135deg,#EC4899,#F43F5E,#F97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.1rem;max-width:450px;margin:0 auto 3rem;color:#666}
+.waitlist{display:flex;gap:.5rem;max-width:420px;margin:0 auto 4rem;width:100%}
+.waitlist input{flex:1;padding:.85rem 1.2rem;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#fff;font-size:.9rem;font-family:'Inter',sans-serif;outline:none;transition:border-color .3s}
+.waitlist input:focus{border-color:#EC4899}
+.waitlist input::placeholder{color:#555}
+.waitlist button{padding:.85rem 1.8rem;border-radius:12px;background:linear-gradient(135deg,#EC4899,#F43F5E);color:#fff;font-weight:600;font-size:.9rem;border:none;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .3s}
+.waitlist button:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(236,72,153,0.4)}
+.countdown{display:flex;gap:2rem;justify-content:center;margin-bottom:2rem}
+.countdown-item{text-align:center}
+.countdown-num{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:#fff;line-height:1}
+.countdown-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#555;margin-top:.3rem}
+.social-proof{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-top:2rem}
+.avatars{display:flex}
+.avatar{width:32px;height:32px;border-radius:50%;border:2px solid #050505;margin-left:-8px;background:linear-gradient(135deg,#EC4899,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff}
+.social-proof span{font-size:.82rem;color:#666}
+.social-proof strong{color:#ccc}
+.features-strip{padding:5rem 2rem;border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05)}
+.strip-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;text-align:center}
+.strip-item h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.strip-item p{font-size:.85rem;color:#555;line-height:1.6}
+.changelog{padding:5rem 2rem;max-width:600px;margin:0 auto}
+.changelog h2{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#fff;text-align:center;margin-bottom:3rem;letter-spacing:-.03em}
+.log-entry{padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;gap:1.5rem}
+.log-date{font-size:.75rem;font-weight:600;color:#EC4899;min-width:80px;padding-top:.15rem}
+.log-content h3{font-size:.95rem;font-weight:600;color:#ddd;margin-bottom:.3rem}
+.log-content p{font-size:.83rem;color:#555;line-height:1.6}
+.log-tag{display:inline-block;padding:.15rem .5rem;border-radius:6px;font-size:.65rem;font-weight:600;margin-bottom:.4rem}
+.tag-new{background:rgba(34,197,94,0.1);color:#4ADE80}
+.tag-fix{background:rgba(59,130,246,0.1);color:#60A5FA}
+.tag-imp{background:rgba(245,158,11,0.1);color:#FBBF24}
+footer{padding:3rem 2rem;text-align:center;font-size:.8rem;color:#333}
+@media(max-width:768px){.strip-inner{grid-template-columns:1fr}.countdown{gap:1.2rem}.countdown-num{font-size:2rem}.waitlist{flex-direction:column}.log-entry{flex-direction:column;gap:.5rem}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-eyebrow">Coming Soon — Q1 2026</div>
+  <h1>The Next <span>Big</span> Thing</h1>
+  <p>Something extraordinary is in the works. Be the first to know when we launch.</p>
+  <div class="countdown">
+    <div class="countdown-item"><div class="countdown-num" id="days">14</div><div class="countdown-label">Days</div></div>
+    <div class="countdown-item"><div class="countdown-num" id="hours">08</div><div class="countdown-label">Hours</div></div>
+    <div class="countdown-item"><div class="countdown-num" id="mins">42</div><div class="countdown-label">Minutes</div></div>
+    <div class="countdown-item"><div class="countdown-num" id="secs">00</div><div class="countdown-label">Seconds</div></div>
+  </div>
+  <div class="waitlist"><input type="email" placeholder="Enter your email"><button>Join Waitlist</button></div>
+  <div class="social-proof">
+    <div class="avatars"><div class="avatar">A</div><div class="avatar">B</div><div class="avatar">C</div><div class="avatar">D</div><div class="avatar">+</div></div>
+    <span><strong>2,847</strong> already on the waitlist</span>
+  </div>
+</section>
+
+<section class="features-strip">
+  <div class="strip-inner">
+    <div class="strip-item"><h3>10x Faster</h3><p>Built on cutting-edge architecture that leaves the competition in the dust.</p></div>
+    <div class="strip-item"><h3>AI-Native</h3><p>Machine learning baked into every feature, not bolted on as an afterthought.</p></div>
+    <div class="strip-item"><h3>Open Source</h3><p>Transparent, community-driven development with a permissive MIT license.</p></div>
+  </div>
+</section>
+
+<section class="changelog">
+  <h2>Changelog</h2>
+  <div class="log-entry"><div class="log-date">Feb 10</div><div class="log-content"><span class="log-tag tag-new">New</span><h3>Beta 3 Released</h3><p>Introducing real-time collaboration, improved performance, and 15 new integrations.</p></div></div>
+  <div class="log-entry"><div class="log-date">Jan 28</div><div class="log-content"><span class="log-tag tag-imp">Improved</span><h3>Dashboard Redesign</h3><p>Completely rebuilt analytics dashboard with new chart types and custom date ranges.</p></div></div>
+  <div class="log-entry"><div class="log-date">Jan 15</div><div class="log-content"><span class="log-tag tag-fix">Fixed</span><h3>Authentication Flow</h3><p>Resolved OAuth callback issues and added support for SAML SSO providers.</p></div></div>
+  <div class="log-entry"><div class="log-date">Jan 02</div><div class="log-content"><span class="log-tag tag-new">New</span><h3>API v2 Launch</h3><p>GraphQL support, rate limit improvements, and webhook reliability enhancements.</p></div></div>
+</section>
+
+<footer>© 2026 Catalyst. A premium template by Templatez.</footer>
+
+<script>
+// Simple countdown timer
+function updateCountdown() {
+  const target = new Date();
+  target.setDate(target.getDate() + 14);
+  const now = new Date();
+  const diff = target - now;
+  document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+  document.getElementById('hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+  document.getElementById('mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+  document.getElementById('secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+</body>
+</html>

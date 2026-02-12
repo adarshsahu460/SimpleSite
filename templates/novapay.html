@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaPay — Modern Fintech</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#050510;color:#666;overflow-x:hidden;line-height:1.7}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(5,5,16,0.8);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.04)}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;color:#fff;letter-spacing:-.02em}
+.logo span{color:#22D3EE}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{font-size:.82rem;color:#555;transition:color .3s}nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.8rem;border-radius:10px;background:linear-gradient(135deg,#06B6D4,#22D3EE);color:#050510;font-weight:700;font-size:.83rem;transition:transform .2s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(34,211,238,0.2)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.1);color:#fff;font-weight:500}.btn-ghost:hover{border-color:rgba(34,211,238,0.3);box-shadow:none}
+.hero{min-height:100vh;display:flex;align-items:center;padding:6rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,0.08),transparent 70%);top:-300px;right:-200px;filter:blur(80px)}
+.hero::after{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,0.06),transparent 70%);bottom:-200px;left:-100px;filter:blur(80px)}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;gap:4rem;position:relative;z-index:2}
+.hero-text{flex:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem 1rem;border-radius:100px;border:1px solid rgba(34,211,238,0.15);background:rgba(34,211,238,0.05);font-size:.72rem;color:#22D3EE;font-weight:500;margin-bottom:1.5rem}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:#22D3EE;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;color:#fff;line-height:1.05;letter-spacing:-.04em;margin-bottom:1rem}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#22D3EE,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1rem;max-width:480px;margin-bottom:2rem;color:#555}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-visual{flex:1;position:relative}
+.card-mock{width:320px;margin:0 auto;padding:1.5rem;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.06);backdrop-filter:blur(20px)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.card-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;color:#fff;font-size:.9rem}
+.card-chip{width:36px;height:28px;border-radius:6px;background:linear-gradient(135deg,#22D3EE,#06B6D4)}
+.card-number{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;color:#fff;letter-spacing:.15em;margin-bottom:1.5rem}
+.card-bottom{display:flex;justify-content:space-between}
+.card-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:#555;margin-bottom:.15rem}
+.card-value{font-size:.82rem;color:#ccc;font-weight:500}
+.features{padding:5rem 3rem;max-width:1100px;margin:0 auto}
+.features h2{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:#fff;letter-spacing:-.03em;margin-bottom:.5rem;text-align:center}
+.features>p{text-align:center;margin-bottom:3rem;font-size:.9rem}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.feat{padding:2rem;border-radius:14px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.02);transition:border-color .3s}
+.feat:hover{border-color:rgba(34,211,238,0.2)}
+.feat-icon{font-size:1.5rem;margin-bottom:.8rem}
+.feat h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:#fff;margin-bottom:.3rem}
+.feat p{font-size:.82rem}
+.stats-section{padding:4rem 3rem;border-top:1px solid rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.04)}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.stat h3{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;color:#fff}
+.stat h3 span{background:linear-gradient(135deg,#22D3EE,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat p{font-size:.78rem;color:#555}
+.pricing{padding:5rem 3rem;max-width:900px;margin:0 auto;text-align:center}
+.pricing h2{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:#fff;letter-spacing:-.03em;margin-bottom:2.5rem}
+.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.price-card{padding:2.5rem;border-radius:16px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);text-align:left}
+.price-card.featured{border-color:rgba(34,211,238,0.3);background:rgba(34,211,238,0.03)}
+.price-name{font-size:.8rem;font-weight:600;color:#22D3EE;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem}
+.price-amount{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;color:#fff;margin-bottom:.3rem}
+.price-amount span{font-size:.85rem;font-weight:400;color:#555}
+.price-desc{font-size:.82rem;margin-bottom:1.5rem}
+.price-features{list-style:none;margin-bottom:1.5rem}
+.price-features li{font-size:.82rem;color:#888;padding:.3rem 0;padding-left:1.2rem;position:relative}
+.price-features li::before{content:'✓';position:absolute;left:0;color:#22D3EE}
+.cta-section{padding:5rem 3rem;text-align:center}
+.cta-section h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:#fff;margin-bottom:1rem}
+.cta-section p{color:#555;margin-bottom:2rem;max-width:450px;margin-left:auto;margin-right:auto}
+footer{padding:2.5rem 3rem;text-align:center;font-size:.75rem;color:#333;border-top:1px solid rgba(255,255,255,0.04)}
+@media(max-width:900px){.hero-inner{flex-direction:column;text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero-btns{justify-content:center}.feat-grid{grid-template-columns:1fr}.stats-inner{grid-template-columns:repeat(2,1fr)}.price-grid{grid-template-columns:1fr}nav ul{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="logo">Nova<span>Pay</span></div><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#">Docs</a></li></ul><a href="#" class="btn" style="padding:.5rem 1.2rem;font-size:.78rem">Get API Key</a></nav>
+
+<section class="hero"><div class="hero-inner">
+<div class="hero-text"><div class="hero-badge"><span class="dot"></span> Now processing $10B+ annually</div><h1>The Payment Infrastructure for the <em>Modern Web</em></h1><p>Accept payments, send payouts, and build financial products with NovaPay's unified API. Built for developers, trusted by enterprises.</p><div class="hero-btns"><a href="#features" class="btn">Start Building →</a><a href="#" class="btn btn-ghost">Read the Docs</a></div></div>
+<div class="hero-visual"><div class="card-mock"><div class="card-top"><div class="card-logo">NovaPay</div><div class="card-chip"></div></div><div class="card-number">4242 •••• •••• 1234</div><div class="card-bottom"><div><div class="card-label">Card Holder</div><div class="card-value">Alex Rivera</div></div><div><div class="card-label">Expires</div><div class="card-value">12/28</div></div></div></div></div>
+</div></section>
+
+<section class="stats-section"><div class="stats-inner"><div class="stat"><h3><span>$10B+</span></h3><p>Processed Annually</p></div><div class="stat"><h3><span>99.99%</span></h3><p>Uptime SLA</p></div><div class="stat"><h3><span>135+</span></h3><p>Currencies</p></div><div class="stat"><h3><span>50ms</span></h3><p>Avg Latency</p></div></div></section>
+
+<section class="features" id="features">
+  <h2>Built for Developers</h2>
+  <p>Everything you need to accept payments and build financial products.</p>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-icon">💳</div><h3>Payments</h3><p>Accept credit cards, digital wallets, and bank transfers with a single integration.</p></div>
+    <div class="feat"><div class="feat-icon">🔄</div><h3>Subscriptions</h3><p>Manage recurring billing, trials, upgrades, and prorations automatically.</p></div>
+    <div class="feat"><div class="feat-icon">🌍</div><h3>Global Payouts</h3><p>Send money to 135+ countries with automatic currency conversion.</p></div>
+    <div class="feat"><div class="feat-icon">🔒</div><h3>Fraud Prevention</h3><p>ML-powered fraud detection that blocks 99.5% of fraudulent transactions.</p></div>
+    <div class="feat"><div class="feat-icon">📊</div><h3>Analytics</h3><p>Real-time dashboards, cohort analysis, and revenue forecasting.</p></div>
+    <div class="feat"><div class="feat-icon">⚡</div><h3>Instant Setup</h3><p>Go live in minutes with pre-built components and comprehensive SDKs.</p></div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2>Simple, Transparent Pricing</h2>
+  <div class="price-grid">
+    <div class="price-card"><div class="price-name">Starter</div><div class="price-amount">2.9% <span>+ 30¢ per transaction</span></div><div class="price-desc">Perfect for startups and small businesses.</div><ul class="price-features"><li>Unlimited transactions</li><li>Standard payouts (2 days)</li><li>Basic fraud protection</li><li>Email support</li></ul><a href="#" class="btn btn-ghost" style="width:100%;justify-content:center">Get Started</a></div>
+    <div class="price-card featured"><div class="price-name">Enterprise</div><div class="price-amount">Custom</div><div class="price-desc">For high-volume businesses needing premium features.</div><ul class="price-features"><li>Volume discounts</li><li>Instant payouts</li><li>Advanced fraud ML</li><li>Dedicated account manager</li><li>Custom SLA</li></ul><a href="#" class="btn" style="width:100%;justify-content:center">Contact Sales</a></div>
+  </div>
+</section>
+
+<section class="cta-section"><h2>Start accepting payments today</h2><p>Join thousands of businesses using NovaPay to power their payment infrastructure.</p><a href="#" class="btn">Create Free Account →</a></section>
+<footer>© 2026 NovaPay. A premium template by Templatez.</footer>
+</body>
+</html>
